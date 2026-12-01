@@ -8,6 +8,7 @@ import { ShopPage } from '@/pages/ShopPage';
 import { ProductPage } from '@/pages/ProductPage';
 import { BundlesPage, BundleDetailPage } from '@/pages/BundlesPage';
 import { RoutinePage } from '@/pages/RoutinePage';
+import { AdminImagesPage } from '@/pages/AdminImagesPage';
 import { CartPage } from '@/pages/CartPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
 import { WishlistPage, AccountPage } from '@/pages/AccountPages';
@@ -43,6 +44,7 @@ function AppShell() {
           <Route path="/bundles" element={<BundlesPage />} />
           <Route path="/bundles/:slug" element={<BundleDetailPage />} />
           <Route path="/routine" element={<RoutinePage />} />
+          <Route path="/admin/images" element={<AdminImagesPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
