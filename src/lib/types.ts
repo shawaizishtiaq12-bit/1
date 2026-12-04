@@ -69,7 +69,7 @@ export interface ContentBlocks {
   concerns: { items: Concern[] };
   gallery: { items: (string | null)[] };
   faqs: { items: { q: string; a: string }[] };
-  contact: { email: string | null; phone: string | null; social: { instagram: string | null; facebook: string | null; tiktok: string | null } };
+  contact: { email: string | null; phone: string | null; social: { instagram: string | null; facebook: string | null; tiktok: string | null; whatsapp: string | null } };
 }
 
 export const FALLBACK_BLOCKS: ContentBlocks = {
@@ -81,5 +81,5 @@ export const FALLBACK_BLOCKS: ContentBlocks = {
   concerns: { items: [] },
   gallery: { items: [] },
   faqs: { items: [] },
-  contact: { email: null, phone: null, social: { instagram: null, facebook: null, tiktok: null } },
+  contact: { email: null, phone: null, social: { instagram: null, facebook: null, tiktok: null, whatsapp: null } },
 };

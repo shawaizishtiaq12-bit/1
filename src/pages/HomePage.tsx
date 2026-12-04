@@ -193,6 +193,32 @@ function InstagramGallery() {
   );
 }
 
+function HomeQna() {
+  const { blocks } = useStore();
+  const items = blocks.faqs?.items ?? [];
+  return (
+    <Section eyebrow="Good to Know" title="Questions & Answers" tone="white">
+      <div className="wrap max-w-3xl">
+        {items.length === 0 ? (
+          <p className="text-sm text-muted">Questions and answers will appear here once approved.</p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {items.map((f, i) => (
+              <details key={i} className="group rounded-3xl border border-ink/5 bg-surface-grey px-6 py-5 open:bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-ink">
+                  {f.q}
+                  <span className="text-primary-500 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-3 text-[14px] leading-[150%] text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        )}
+      </div>
+    </Section>
+  );
+}
+
 function Newsletter() {
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
@@ -360,6 +386,7 @@ export function HomePage() {
 
       <CustomerReviews />
       <InstagramGallery />
+      <HomeQna />
       <Newsletter />
     </>
   );

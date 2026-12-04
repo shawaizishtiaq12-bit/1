@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowRight, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { Logo } from './Logo';
+import { SocialLinks } from './SocialLinks';
 import { useStore } from '@/lib/store';
 import { ImagePlaceholder } from './ui';
 import { formatPKR } from '@/lib/format';
@@ -137,7 +138,7 @@ function MegaMenu({ item, onClose }: { item: Extract<NavItem, { mega: NonNullabl
 }
 
 export function Header() {
-  const { cart, wishlist, setCartOpen } = useStore();
+  const { cart, wishlist, setCartOpen, blocks } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -147,6 +148,7 @@ export function Header() {
   const navigate = useNavigate();
 
   const cartCount = cart.reduce((n, l) => n + l.qty, 0);
+  const social = blocks.contact?.social ?? {};
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -392,6 +394,10 @@ export function Header() {
                 </Link>
               ))}
             </nav>
+            <div className="border-t border-white/10 px-6 py-5">
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-white/40">Follow Us</p>
+              <SocialLinks links={social} variant="light" />
+            </div>
           </div>
         </div>
       ) : null}

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram } from 'lucide-react';
 import { Logo } from './Logo';
+import { SocialLinks } from './SocialLinks';
 import { useStore } from '@/lib/store';
 
 export function Footer() {
@@ -15,17 +15,8 @@ export function Footer() {
           <p className="max-w-xs text-[13px] leading-[150%] text-white/70">
             Premium skincare, considered for Pakistan. Toners, serums and curated sets for a refined daily routine.
           </p>
-          <div className="flex gap-3 pt-1">
-            {social.instagram ? (
-              <a href={social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
-                <Instagram size={18} />
-              </a>
-            ) : null}
-            {social.facebook ? (
-              <a href={social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20">
-                <Facebook size={18} />
-              </a>
-            ) : null}
+          <div className="pt-1">
+            <SocialLinks links={social} variant="light" />
           </div>
         </div>
 
