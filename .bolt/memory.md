@@ -2,35 +2,33 @@
 
 ## Product intent & audience
 
-- Production-grade web app built with Vite + React; intended for a live audience.
-- Brand/site name: **VELEURA**.
-- Product catalogue of 7 products with descriptions, ingredients, instructions, precautions, prices, plus bundle definitions and uploaded product images.
-- Store targets a Pakistani audience; expected payments include Cash on Delivery, JazzCash/Easypaisa; shipping zones configured for Pakistan.
+- E-commerce store **VELEURA**: 7 products with descriptions, ingredients, instructions, precautions, prices, plus bundles and product images.
+- Targets a Pakistani audience; payments expected: Cash on Delivery, JazzCash/Easypaisa; PKR pricing; Pakistan shipping zones.
 
 ## Brand personality & voice
 
-- Premium, distinctive positioning implied by branded logo and emphasis on non-cookie-cutter design.
-- Recently shifted toward a more minimalistic, restrained aesthetic.
+- Premium, distinctive positioning; minimalistic, restrained aesthetic.
 
 ## Visual design & UX direction
 
-- **Color scheme:** strict black-and-white / neutral grayscale — black primary actions, white surfaces, neutral placeholders; no colored accents.
-- **Minimalism:** gradients softened or removed; rounded controls and shared accent styling simplified for a cleaner look.
-- Shared logo component renders consistently across desktop header, mobile menu, and footer; logo asset is a supplied image file stored in the project.
+- **Color scheme:** strict black-and-white / neutral grayscale — black primary actions, white surfaces; no colored accents.
+- Typography: Montserrat. Black header with dropdown menus, mobile drawer, minimal black-and-white product grids, hero, featured products, bundles section, newsletter band, four-column footer.
+- Shared logo component used across desktop header, mobile menu, and footer; logo is a supplied image file.
 
 ## Decisions, constraints & rationale
 
-- Stack: JSX + Tailwind CSS + React hooks + Lucide React icons; no extra UI/theme/icon packages unless explicitly requested (per `.bolt/prompt`).
-- Import alias `@/` → `src/` for all project modules; avoid deep relative paths (per `.bolt/prompt`).
-- Color system is centralized in shared tokens, enabling a single-pass theme change without altering layout or functionality.
-- **Backend:** Supabase (PostgreSQL + Auth); frontend uses `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Row-level security protects data despite public anon key.
-- **Deployment target:** Vercel; env vars must be added under Settings → Environment Variables and redeployed.
-- **Platform migration consideration (unresolved):** user asked about hosting with WordPress + WooCommerce. Explained that this Bolt-built app cannot be carried over to WordPress — the store would be rebuilt in WooCommerce. Offered alternative of generating a WooCommerce-ready CSV import (products, descriptions, prices, bundles, image links) to ease migration. Migration not yet decided; recommendation given to either stay on current platform with added payments or proceed with WooCommerce.
+- Stack: JSX + Tailwind CSS + React hooks + Lucide React icons; no extra UI/theme/icon packages unless explicitly requested (per `.bolt/prompt`). Import alias `@/` → `src/`.
+- Color system centralized in shared tokens for single-pass theme changes.
+- **Backend:** Supabase (PostgreSQL + Auth) via `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`; RLS protects data.
+- **Deployment:** Vercel; env vars under Settings → Environment Variables, then redeploy.
+- **Platform migration resolved → WordPress:** a classic WordPress theme (`wordpress-theme/veleura-theme.zip`) was built as the migration path. It includes homepage templates, WooCommerce shop/product integration (products, bundles as grouped products, PKR prices, cart, checkout, reviews from WooCommerce machinery), a Q&A accordion on the homepage (editable in one marked theme spot), and social shortcuts (WhatsApp/Instagram/Facebook/TikTok) via Customizer settings ("VELEURA Social & Contact"), shown in mobile menu and footer brand column.
+- `theme.json` was removed as invalid for classic theme format; featured-products loop wrapper fixed.
+- WooCommerce plugins recommended for JazzCash/Easypaisa/COD.
 
 ## Open questions & assumptions
 
-- Whether the user will stay on the current platform or migrate to WordPress/WooCommerce — awaiting decision; if migrating, whether a WooCommerce import CSV should be generated.
-- Logo exact dimensions/aspect ratio and responsive sizing behavior not yet specified.
-- Favicon and metadata branding may need to match VELEURA logo — not yet confirmed.
-- Whether the monochrome theme should also apply to imagery/photos or is limited to UI tokens is unconfirmed.
-- Supabase schema, tables, and auth configuration not yet documented.
+- A WooCommerce product import CSV (products, descriptions, prices, bundles, image links) is planned as the next step — not yet generated.
+- React-app-only features (routine quiz, recently-viewed tracking) not ported to the theme; follow-up if requested.
+- Logo exact dimensions/responsive sizing unspecified; favicon/metadata branding unconfirmed.
+- Whether monochrome theme applies to imagery or only UI tokens is unconfirmed.
+- Supabase schema/auth configuration not documented.
