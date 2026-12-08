@@ -1,0 +1,27 @@
+<!-- wp:template-part {"slug":"header","theme":"veleura","tagName":"header"} /-->
+
+<!-- wp:group {"layout":{"type":"constrained"},"tagName":"main","className":"woocommerce-archive"} -->
+<main class="wp-block-group woocommerce-archive">
+
+	<!-- wp:group {"layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"56px","bottom":"24px"}},"text":{"align":"center"}}} -->
+	<div class="wp-block-group" style="padding-top:56px;padding-bottom:24px;text-align:center">
+
+		<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"30px","fontWeight":"800"}}} -->
+		<h1><?php echo esc_html( function_exists( 'woocommerce_page_title' ) ? woocommerce_page_title( false ) : '' ); ?></h1>
+		<!-- /wp:heading -->
+
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"layout":{"type":"constrained"},"style":{"spacing":{"padding":{"bottom":"96px"}}}} -->
+	<div class="wp-block-group" style="padding-bottom:96px">
+
+		<!-- wp:shortcode -->[products limit="12" columns="4"]<!-- /wp:shortcode -->
+
+	</div>
+	<!-- /wp:group -->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"veleura","tagName":"footer"} /-->

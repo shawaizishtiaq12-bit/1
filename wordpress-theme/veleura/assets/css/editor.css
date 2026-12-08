@@ -1,0 +1,12 @@
+/* Editor iframe styles: mirror front-end so Gutenberg editing matches. */
+.editor-styles-wrapper {
+  font-family: 'Montserrat', ui-sans-serif, system-ui, 'Segoe UI', Arial, sans-serif;
+  color: #111;
+  background: #fff;
+}
+.editor-styles-wrapper .social-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 999px;
+  background: rgba(0,0,0,0.05); color: #111;
+}
+.editor-styles-wrapper .social-links svg { width: 18px; height: 18px; fill: currentColor; }

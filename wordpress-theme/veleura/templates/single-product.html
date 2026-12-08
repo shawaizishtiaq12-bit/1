@@ -1,0 +1,27 @@
+<!-- wp:template-part {"slug":"header","theme":"veleura","tagName":"header"} /-->
+
+<!-- wp:group {"layout":{"type":"constrained"},"tagName":"main","style":{"spacing":{"padding":{"top":"48px","bottom":"96px"}}}} -->
+<main class="wp-block-group" style="padding-top:48px;padding-bottom:96px">
+
+	<!-- wp:woocommerce/single-product -->
+	<div class="wp-block-woocommerce-single-product">
+		<!-- This block renders the full WooCommerce single product layout:
+		     gallery, title, price, short description, add-to-cart, meta.
+		     Every new product automatically uses this pre-designed layout. -->
+	</div>
+	<!-- /wp:woocommerce/single-product -->
+
+	<!-- wp:separator {"className":"is-style-wide"} -->
+	<hr class="wp-block-separator has-alpha-channel-opacity is-style-wide"/>
+	<!-- /wp:separator -->
+
+	<!-- wp:heading {"level":2,"style":{"typography":{"fontSize":"26px"},"spacing":{"margin":{"top":"48px","bottom":"24px"}}}} -->
+	<h2><?php esc_html_e( 'You May Also Like', 'veleura' ); ?></h2>
+	<!-- /wp:heading -->
+
+	<!-- wp:woocommerce/product-related /-->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","theme":"veleura","tagName":"footer"} /-->

@@ -1,6 +1,6 @@
 <?php
 /**
- * VELEURA theme functions.
+ * VELEURA block theme functions.
  *
  * @package veleura
  */
@@ -9,20 +9,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VELEURA_VERSION', '1.0.0' );
+define( 'VELEURA_VERSION', '2.0.0' );
 
 require_once get_template_directory() . '/inc-qna-editor.php';
 
 /**
- * Theme setup.
+ * Block theme setup.
  */
 function veleura_setup() {
 	load_theme_textdomain( 'veleura', get_template_directory() . '/languages' );
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'custom-logo', array( 'height' => 80, 'width' => 240, 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'editor-styles' );
 	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'auto-updates' );
+
+	// WooCommerce (works alongside Gutenberg templates).
 	add_theme_support( 'woocommerce', array(
 		'thumbnail_image_width' => 600,
 		'single_image_width'    => 1200,
@@ -32,35 +35,60 @@ function veleura_setup() {
 	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
-	register_nav_menus( array(
-		'primary' => __( 'Primary Menu', 'veleura' ),
-		'footer_shop'    => __( 'Footer — Shop', 'veleura' ),
-		'footer_support' => __( 'Footer — Support', 'veleura' ),
-		'footer_company' => __( 'Footer — Company', 'veleura' ),
-	) );
+	// Editor styles mirror the front-end (Montserrat + base colours).
+	add_editor_style( 'assets/css/editor.css' );
 }
 add_action( 'after_setup_theme', 'veleura_setup' );
 
 /**
- * Styles and fonts.
+ * Front-end assets: Montserrat + monochrome base styles that complement
+ * theme.json (animations, pill buttons, placeholder shimmer, Woo overrides).
  */
 function veleura_assets() {
 	wp_enqueue_style( 'veleura-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap', array(), null );
-	wp_enqueue_style( 'veleura-style', get_stylesheet_uri(), array(), VELEURA_VERSION );
+	wp_enqueue_style( 'veleura-base', get_template_directory_uri() . '/assets/css/base.css', array(), VELEURA_VERSION );
 }
 add_action( 'wp_enqueue_scripts', 'veleura_assets' );
 
 /**
- * WooCommerce: show products per row / page.
+ * Register block patterns (pre-assembled, editable sections).
  */
-add_filter( 'loop_shop_columns', function () {
-	return 4;
-}, 20 );
+function veleura_register_patterns() {
+	if ( ! function_exists( 'register_block_pattern_category' ) ) {
+		return;
+	}
+
+	register_block_pattern_category( 'veleura', array( 'label' => __( 'VELEURA Sections', 'veleura' ) ) );
+
+	$patterns = array(
+		'veleura/hero'            => 'patterns/hero.php',
+		'veleura/banner'          => 'patterns/banner.php',
+		'veleura/featured-grid'   => 'patterns/featured-grid.php',
+		'veleura/bundles'         => 'patterns/bundles.php',
+		'veleura/brand-story'     => 'patterns/brand-story.php',
+		'veleura/philosophy'      => 'patterns/philosophy.php',
+		'veleura/testimonials'    => 'patterns/testimonials.php',
+		'veleura/gallery'         => 'patterns/gallery.php',
+		'veleura/qna'             => 'patterns/qna.php',
+		'veleura/newsletter'      => 'patterns/newsletter.php',
+		'veleura/concerns-grid'   => 'patterns/concerns-grid.php',
+		'veleura/product-cards'   => 'patterns/product-cards.php',
+	);
+
+	foreach ( $patterns as $name => $file ) {
+		$path = get_template_directory() . '/' . $file;
+		if ( file_exists( $path ) ) {
+			register_block_pattern( $name, require $path );
+		}
+	}
+}
+add_action( 'init', 'veleura_register_patterns' );
 
 /**
  * Social links with inline SVG icons (WhatsApp, Instagram, Facebook, TikTok).
+ * Used inside the footer/header template parts and patterns.
  *
- * @param string $variant 'light' (on dark background) or 'dark' (on light background).
+ * @param string $variant 'light' (on dark) or 'dark' (on light).
  */
 function veleura_social_links( $variant = 'light' ) {
 	$links = array(
@@ -96,14 +124,13 @@ function veleura_social_links( $variant = 'light' ) {
 	}
 	$out .= '</div>';
 
-	// Only output when at least one network is configured.
 	if ( strpos( $out, '<a ' ) !== false ) {
 		echo wp_kses_post( $out );
 	}
 }
 
 /**
- * Customizer: social URLs + contact details.
+ * Customizer: social URLs (used by header/footer template parts via hook).
  */
 function veleura_customizer( $wp_customize ) {
 	$wp_customize->add_section( 'veleura_social', array(
@@ -112,39 +139,16 @@ function veleura_customizer( $wp_customize ) {
 	) );
 
 	$fields = array(
-		'veleura_whatsapp'  => array( __( 'WhatsApp number (with country code, digits only)', 'veleura' ), '923001234567' ),
-		'veleura_instagram' => array( __( 'Instagram URL', 'veleura' ), 'https://instagram.com/veleura.pk' ),
-		'veleura_facebook'  => array( __( 'Facebook URL', 'veleura' ), 'https://facebook.com/yourpage' ),
-		'veleura_tiktok'    => array( __( 'TikTok URL', 'veleura' ), 'https://tiktok.com/@yourhandle' ),
+		'veleura_whatsapp'  => __( 'WhatsApp number (digits with country code)', 'veleura' ),
+		'veleura_instagram' => __( 'Instagram URL', 'veleura' ),
+		'veleura_facebook'  => __( 'Facebook URL', 'veleura' ),
+		'veleura_tiktok'    => __( 'TikTok URL', 'veleura' ),
 	);
-	foreach ( $fields as $id => $data ) {
-		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
-		$wp_customize->add_control( $id, array(
-			'label'   => $data[0],
-			'section' => 'veleura_social',
-			'type'    => 'text',
-		) );
-	}
-
-	$wp_customize->add_section( 'veleura_homepage', array(
-		'title'    => __( 'VELEURA Homepage', 'veleura' ),
-		'priority' => 31,
-	) );
-
-	$homepage_fields = array(
-		'veleura_hero_headline'    => __( 'Hero headline', 'veleura' ),
-		'veleura_hero_subheading'  => __( 'Hero subheading', 'veleura' ),
-		'veleura_featured_eyebrow' => __( 'Featured section label', 'veleura' ),
-		'veleura_featured_title'   => __( 'Featured section heading', 'veleura' ),
-		'veleura_bundles_title'    => __( 'Bundles section heading', 'veleura' ),
-		'veleura_qna_title'        => __( 'Q&A section heading', 'veleura' ),
-		'veleura_newsletter_title' => __( 'Newsletter heading', 'veleura' ),
-	);
-	foreach ( $homepage_fields as $id => $label ) {
+	foreach ( $fields as $id => $label ) {
 		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
 		$wp_customize->add_control( $id, array(
 			'label'   => $label,
-			'section' => 'veleura_homepage',
+			'section' => 'veleura_social',
 			'type'    => 'text',
 		) );
 	}
@@ -152,8 +156,14 @@ function veleura_customizer( $wp_customize ) {
 add_action( 'customize_register', 'veleura_customizer' );
 
 /**
- * AJAX-free fallback cart count for the header icon.
+ * Cart count helper for template parts.
  */
 function veleura_cart_count() {
 	return function_exists( 'WC' ) && null !== WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
 }
+
+/**
+ * Ensure WooCommerce pages keep working with block templates: fall back to
+ * WooCommerce's own templates for cart/checkout/my account where needed.
+ */
+add_theme_support( 'block-template-parts' );
