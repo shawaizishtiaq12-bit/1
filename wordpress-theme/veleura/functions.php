@@ -11,6 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'VELEURA_VERSION', '1.0.0' );
 
+require_once get_template_directory() . '/inc-qna-editor.php';
+
 /**
  * Theme setup.
  */
@@ -123,38 +125,31 @@ function veleura_customizer( $wp_customize ) {
 			'type'    => 'text',
 		) );
 	}
+
+	$wp_customize->add_section( 'veleura_homepage', array(
+		'title'    => __( 'VELEURA Homepage', 'veleura' ),
+		'priority' => 31,
+	) );
+
+	$homepage_fields = array(
+		'veleura_hero_headline'    => __( 'Hero headline', 'veleura' ),
+		'veleura_hero_subheading'  => __( 'Hero subheading', 'veleura' ),
+		'veleura_featured_eyebrow' => __( 'Featured section label', 'veleura' ),
+		'veleura_featured_title'   => __( 'Featured section heading', 'veleura' ),
+		'veleura_bundles_title'    => __( 'Bundles section heading', 'veleura' ),
+		'veleura_qna_title'        => __( 'Q&A section heading', 'veleura' ),
+		'veleura_newsletter_title' => __( 'Newsletter heading', 'veleura' ),
+	);
+	foreach ( $homepage_fields as $id => $label ) {
+		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( $id, array(
+			'label'   => $label,
+			'section' => 'veleura_homepage',
+			'type'    => 'text',
+		) );
+	}
 }
 add_action( 'customize_register', 'veleura_customizer' );
-
-/**
- * Homepage Q&A items. Edit the array below to change questions/answers,
- * or filter with the veleura_home_qna filter from a child theme/plugin.
- */
-function veleura_home_qna_items() {
-	$items = array(
-		array(
-			'q' => __( 'Do you deliver across Pakistan?', 'veleura' ),
-			'a' => __( 'Yes. VELEURA delivers nationwide. Free shipping applies when your eligible product total is greater than PKR 5,000.', 'veleura' ),
-		),
-		array(
-			'q' => __( 'What payment methods can I use?', 'veleura' ),
-			'a' => __( 'We plan to support Cash on Delivery, JazzCash, Easypaisa, and debit/credit cards. Payments are being finalised and will be enabled soon.', 'veleura' ),
-		),
-		array(
-			'q' => __( 'When does free shipping apply?', 'veleura' ),
-			'a' => __( 'When the eligible product total is strictly greater than PKR 5,000 — totals of PKR 5,000 or less do not qualify.', 'veleura' ),
-		),
-		array(
-			'q' => __( 'Are bundle prices live?', 'veleura' ),
-			'a' => __( 'Not yet. Bundle prices will appear once they are approved.', 'veleura' ),
-		),
-	);
-
-	/**
-	 * Filter homepage Q&A items.
-	 */
-	return apply_filters( 'veleura_home_qna_items', $items );
-}
 
 /**
  * AJAX-free fallback cart count for the header icon.

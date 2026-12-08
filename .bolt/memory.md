@@ -21,13 +21,19 @@
 - Color system centralized in shared tokens for single-pass theme changes.
 - **Backend:** Supabase (PostgreSQL + Auth) via `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`; RLS protects data.
 - **Deployment:** Vercel; env vars under Settings → Environment Variables, then redeploy.
-- **Platform migration resolved → WordPress:** a classic WordPress theme (`wordpress-theme/veleura-theme.zip`) was built as the migration path. It includes homepage templates, WooCommerce shop/product integration (products, bundles as grouped products, PKR prices, cart, checkout, reviews from WooCommerce machinery), a Q&A accordion on the homepage (editable in one marked theme spot), and social shortcuts (WhatsApp/Instagram/Facebook/TikTok) via Customizer settings ("VELEURA Social & Contact"), shown in mobile menu and footer brand column.
-- `theme.json` was removed as invalid for classic theme format; featured-products loop wrapper fixed.
-- WooCommerce plugins recommended for JazzCash/Easypaisa/COD.
+- **Platform migration resolved → WordPress:** classic theme (`wordpress-theme/veleura-theme.zip`) with homepage templates, WooCommerce shop/product integration (products, bundles as grouped products, PKR prices, cart, checkout, reviews), and social shortcuts via Customizer ("VELEURA Social & Contact").
+- **Key user requirement — everything editable, nothing permanent; site populates from product import.** Implemented as:
+  - Homepage sections react to what exists in WooCommerce: empty sections (featured, bundles) simply don't render until products are imported; Featured section auto-fills from products "starred" in WooCommerce.
+  - Q&A moved out of code into a "Homepage Q&A" page auto-created as draft on theme activation; format is one `Question? | Answer.` per line; homepage accordion reflects page edits.
+  - Hero headline/subheading, section titles, newsletter heading editable under **Customize → VELEURA Homepage** with live preview.
+  - Newsletter form auto-switches to a newsletter plugin's form (e.g. MailPoet) when installed.
+- `theme.json` removed as invalid for classic theme format; featured-products loop wrapper fixed.
+- Recommended WooCommerce plugins for JazzCash/Easypaisa/COD.
+- Setup sequence communicated to user: upload/activate theme → install WooCommerce → import CSV → star featured products → publish Q&A page.
 
 ## Open questions & assumptions
 
-- A WooCommerce product import CSV (products, descriptions, prices, bundles, image links) is planned as the next step — not yet generated.
+- WooCommerce product import CSV (products, descriptions, prices, bundles, image links) still planned, not yet generated — the theme's dynamic sections depend on it.
 - React-app-only features (routine quiz, recently-viewed tracking) not ported to the theme; follow-up if requested.
 - Logo exact dimensions/responsive sizing unspecified; favicon/metadata branding unconfirmed.
 - Whether monochrome theme applies to imagery or only UI tokens is unconfirmed.
