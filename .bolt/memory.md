@@ -11,30 +11,31 @@
 
 ## Visual design & UX direction
 
-- **Color scheme:** strict black-and-white / neutral grayscale — black primary actions, white surfaces; no colored accents.
-- Typography: Montserrat. Black header with dropdown menus, mobile drawer, minimal black-and-white product grids, hero, featured products, bundles section, newsletter band, four-column footer.
-- Shared logo component used across desktop header, mobile menu, and footer; logo is a supplied image file.
+- **Color scheme:** strict black/white/neutral grayscale — no colored accents anywhere (verified in global styles: backgrounds, text, buttons, badges, forms, footer, hovers).
+- Typography: Montserrat with preserved font weights; pill-shaped buttons.
+- Black sticky header (social icons in menu), footer with social icons; consistent section order and spacing.
+- Logo is a supplied image file, shared across header/menu/footer.
 
 ## Decisions, constraints & rationale
 
-- Stack: JSX + Tailwind CSS + React hooks + Lucide React icons; no extra UI/theme/icon packages unless explicitly requested (per `.bolt/prompt`). Import alias `@/` → `src/`.
+- Stack: JSX + Tailwind CSS + React hooks + Lucide React icons; no extra UI/theme/icon packages unless explicitly requested (per `.bolt/prompt`). Alias `@/` → `src/`.
 - Color system centralized in shared tokens for single-pass theme changes.
-- **Backend:** Supabase (PostgreSQL + Auth) via `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`; RLS protects data.
-- **Deployment:** Vercel; env vars under Settings → Environment Variables, then redeploy.
-- **Platform migration resolved → WordPress:** classic theme (`wordpress-theme/veleura-theme.zip`) with homepage templates, WooCommerce shop/product integration (products, bundles as grouped products, PKR prices, cart, checkout, reviews), and social shortcuts via Customizer ("VELEURA Social & Contact").
-- **Key user requirement — everything editable, nothing permanent; site populates from product import.** Implemented as:
-  - Homepage sections react to what exists in WooCommerce: empty sections (featured, bundles) simply don't render until products are imported; Featured section auto-fills from products "starred" in WooCommerce.
-  - Q&A moved out of code into a "Homepage Q&A" page auto-created as draft on theme activation; format is one `Question? | Answer.` per line; homepage accordion reflects page edits.
-  - Hero headline/subheading, section titles, newsletter heading editable under **Customize → VELEURA Homepage** with live preview.
-  - Newsletter form auto-switches to a newsletter plugin's form (e.g. MailPoet) when installed.
-- `theme.json` removed as invalid for classic theme format; featured-products loop wrapper fixed.
+- **Resolved: platform migrated to WordPress, now as a Gutenberg block theme** (`wordpress-theme/veleura-theme.zip`, upload via Appearance → Themes).
+  - Homepage, product pages, shop pages, header/footer are native block templates; header/footer template parts are HTML block files (PHP not loadable there), with shortcodes for dynamic bits.
+  - Site is pre-assembled on activation; everything editable in Site Editor; every section also a reusable "VELEURA Sections" pattern.
+  - WooCommerce is source of truth: new products get pre-designed product layout; Featured fills from starred products; Bundles from grouped products; empty sections don't render — nothing hardcoded.
+  - Classic PHP templates removed as obsolete after block conversion.
+  - No Elementor or companion plugin needed.
+  - Legacy editable options (hero/section titles via Customize → VELEURA Homepage, Q&A draft page pattern, newsletter plugin auto-switch) carried over conceptually into the block setup.
+- `theme.json` removed earlier as invalid for classic format; featured-products loop wrapper fixed.
 - Recommended WooCommerce plugins for JazzCash/Easypaisa/COD.
-- Setup sequence communicated to user: upload/activate theme → install WooCommerce → import CSV → star featured products → publish Q&A page.
+- Setup sequence: upload/activate theme → install WooCommerce → import CSV → star featured products → publish Q&A page.
 
 ## Open questions & assumptions
 
-- WooCommerce product import CSV (products, descriptions, prices, bundles, image links) still planned, not yet generated — the theme's dynamic sections depend on it.
-- React-app-only features (routine quiz, recently-viewed tracking) not ported to the theme; follow-up if requested.
-- Logo exact dimensions/responsive sizing unspecified; favicon/metadata branding unconfirmed.
-- Whether monochrome theme applies to imagery or only UI tokens is unconfirmed.
-- Supabase schema/auth configuration not documented.
+- WooCommerce product import CSV (products, descriptions, prices, bundles, image links) still not generated — theme's dynamic sections depend on it; awaiting user go-ahead.
+- React-app-only features (routine quiz, recently-viewed tracking) not ported; would need a small companion plugin — offered to user, no response yet.
+- No live WordPress install used for verification; user asked to report visual issues after activation.
+- Logo exact dimensions/responsive sizing and favicon/metadata branding unconfirmed.
+- Whether monochrome rule applies to imagery or only UI tokens unconfirmed.
+- Supabase schema/auth configuration never documented; Supabase likely superseded by WooCommerce for the WordPress deployment.

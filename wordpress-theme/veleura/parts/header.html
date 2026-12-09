@@ -1,0 +1,32 @@
+<!-- wp:group {"tagName":"header","className":"site-header","layout":{"type":"constrained"}} -->
+<header class="wp-block-group site-header">
+	<!-- wp:group {"className":"header-bar","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"nowrap"}} -->
+	<div class="wp-block-group header-bar">
+
+		<!-- wp:site-title {"level":0} /-->
+
+		<!-- wp:navigation {"overlayBackgroundColor":"black","overlayTextColor":"white","ariaLabel":"Primary","style":{"typography":{"fontSize":"13px","fontWeight":"500","letterSpacing":"0.08em","textTransform":"uppercase"}}} -->
+			<!-- wp:navigation-link {"label":"Home","url":"/"} /-->
+			<!-- wp:navigation-link {"label":"Shop","url":"/shop"} /-->
+			<!-- wp:navigation-link {"label":"Bundles","url":"/bundles"} /-->
+			<!-- wp:navigation-link {"label":"About","url":"/about"} /-->
+		<!-- /wp:navigation -->
+
+		<!-- wp:group {"className":"header-icons","layout":{"type":"flex"}} -->
+		<div class="wp-block-group header-icons">
+			<!-- wp:html -->
+			<a href="/cart" aria-label="Cart">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.5 13h-15L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+				<span class="cart-count">[veleura_cart_count]</span>
+			</a>
+			<a href="/my-account" aria-label="Account">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+			</a>
+			<!-- /wp:html -->
+		</div>
+		<!-- /wp:group -->
+
+	</div>
+	<!-- /wp:group -->
+</header>
+<!-- /wp:group -->

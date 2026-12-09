@@ -163,6 +163,21 @@ function veleura_cart_count() {
 }
 
 /**
+ * Shortcodes usable inside block templates and patterns.
+ */
+function veleura_register_shortcodes() {
+	add_shortcode( 'veleura_cart_count', function () {
+		return esc_html( (string) veleura_cart_count() );
+	} );
+	add_shortcode( 'veleura_social', function () {
+		ob_start();
+		veleura_social_links( 'light' );
+		return ob_get_clean();
+	} );
+}
+add_action( 'init', 'veleura_register_shortcodes' );
+
+/**
  * Ensure WooCommerce pages keep working with block templates: fall back to
  * WooCommerce's own templates for cart/checkout/my account where needed.
  */
